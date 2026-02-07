@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Vera Pizzeria Napoletana | Pizze Artigianali</title>
+    <meta name="description" content="Pizzeria artigianale con forno a legna, ingredienti freschi e pasta fatta a mano. La vera tradizione napoletana nella tua città.">
+    <meta name="keywords" content="pizzeria, pizza napoletana, forno a legna, pasta fatta a mano, ristorante italiano">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "pizza-red": "#C41E3A",
+                        "pizza-gold": "#D4AF37",
+                        "pizza-wood": "#8B4513",
+                        "pizza-tomato": "#FF6347",
+                        "pizza-basil": "#228B22",
+                        "pizza-mozzarella": "#F5F5DC"
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"],
+                        "body": ["Raleway", "sans-serif"]
+                    },
+                    spacing: {
+                        "pizza": "2.5rem"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-pizza-mozzarella to-gray-50 font-body text-gray-800">
+    <!-- Header e Navigazione -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <nav class="flex flex-col md:flex-row justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="bg-pizza-red rounded-full w-12 h-12 flex items-center justify-center mr-3">
+                        <i class="fas fa-pizza-slice text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-display font-bold text-pizza-wood">La Vera Pizzeria</h1>
+                        <p class="text-sm text-pizza-red font-semibold">Dal 1985</p>
+                    </div>
+                </div>
+
+                <!-- Menu Navigazione -->
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <button onclick="navigateToSection('home')" class="text-pizza-wood hover:text-pizza-red font-medium px-3 py-2 transition-colors duration-300">Home</button>
+                    <button onclick="navigateToSection('menu')" class="text-pizza-wood hover:text-pizza-red font-medium px-3 py-2 transition-colors duration-300">Menu</button>
+                    <button onclick="navigateToSection('about')" class="text-pizza-wood hover:text-pizza-red font-medium px-3 py-2 transition-colors duration-300">Chi Siamo</button>
+                    <button onclick="navigateToSection('contact')" class="text-pizza-wood hover:text-pizza-red font-medium px-3 py-2 transition-colors duration-300">Contatti</button>
+                    <button onclick="navigateToSection('reservation')" class="bg-pizza-red text-white font-semibold px-6 py-2 rounded-full hover:bg-pizza-tomato transition-colors duration-300 shadow-md">Prenota</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="home" class="py-12 md:py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <!-- Testo Hero -->
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-display font-bold text-pizza-wood mb-6">
+                            La Vera Tradizione<br>
+                            <span class="text-pizza-red">Napoletana</span>
+                        </h2>
+                        <p class="text-lg text-gray-700 mb-8">
+                            Da tre generazioni portiamo avanti l'arte della pizza napoletana. 
+                            Usiamo solo ingredienti selezionati, lievitazione naturale e cottura nel forno a legna.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigateToSection('menu')" class="bg-pizza-red text-white font-semibold px-8 py-3 rounded-full hover:bg-pizza-tomato transition-colors duration-300 shadow-lg">
+                                Vedi il Menu
+                            </button>
+                            <button onclick="navigateToSection('reservation')" class="border-2 border-pizza-red text-pizza-red font-semibold px-8 py-3 rounded-full hover:bg-pizza-red hover:text-white transition-colors duration-300">
+                                Prenota un Tavolo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Immagine Hero -->
+                    <div class="relative">
+                        <img 
+                            src="https://picsum.photos/600/400?random=1" 
+                            alt="Pizza Margherita appena sfornata dal forno a legna" 
+                            class="w-full rounded-2xl shadow-2xl"
+                            loading="lazy"
+                        />
+                        <div class="absolute -bottom-4 -right-4 bg-pizza-gold text-pizza-wood font-bold px-6 py-3 rounded-full shadow-lg">
+                            <i class="fas fa-fire mr-2"></i>Forno a Legna
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-16 bg-gradient-to-b from-white to-pizza-mozzarella">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-display font-bold text-pizza-wood mb-4">Il Nostro Menu</h2>
+                    <p class="text-xl text-gray-700 max-w-2xl mx-auto">
+                        Le nostre pizze sono preparate con ingredienti freschi e di qualità
+                    </p>
+                </div>
+
+                <!-- Categorie Menu -->
+                <div class="flex justify-center mb-8">
+                    <div class="inline-flex flex-wrap justify-center gap-2 bg-gray-100 p-2 rounded-full">
+                        <button onclick="filterMenu('all')" class="menu-filter active bg-pizza-red text-white px-6 py-2 rounded-full font-medium">Tutte</button>
+                        <button onclick="filterMenu('classic')" class="menu-filter bg-white text-pizza-wood px-6 py-2 rounded-full font-medium hover:bg-gray-200">Classiche</button>
+                        <button onclick="filterMenu('special')" class="menu-filter bg-white text-pizza-wood px-6 py-2 rounded-full font-medium hover:bg-gray-200">Speciali</button>
+                        <button onclick="filterMenu('dessert')" class="menu-filter bg-white text-pizza-wood px-6 py-2 rounded-full font-medium hover:bg-gray-200">Dolci</button>
+                    </div>
+                </div>
+
+                <!-- Grid Pizze -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+                    <!-- Le pizze verranno caricate dinamicamente via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Chi Siamo -->
+        <section id="about" class="py-16 bg-pizza-wood text-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Immagine -->
+                    <div class="order-2 lg:order-1">
+                        <img 
+                            src="https://picsum.photos/600/450?random=2" 
+                            alt="Interno della pizzeria con forno a legna e chef al lavoro" 
+                            class="w-full rounded-2xl shadow-2xl"
+                            loading="lazy"
+                        />
+                    </div>
+
+                    <!-- Testo -->
+                    <div class="order-1 lg:order-2">
+                        <h2 class="text-4xl font-display font-bold mb-6">La Nostra Storia</h2>
+                        <p class="text-lg mb-6">
+                            Fondata nel 1985 da Giovanni Rossi, "La Vera Pizzeria" nasce dalla passione per la tradizione napoletana. 
+                            Ogni giorno prepariamo la pasta a mano con farine selezionate e lievitazione naturale di 48 ore.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-seedling text-pizza-basil text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">Ingredienti Freschi</h3>
+                                    <p>Usiamo solo prodotti di stagione e di alta qualità</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-fire text-pizza-gold text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">Forno a Legna</h3>
+                                    <p>Cottura tradizionale a 400°C per una pizza croccante e profumata</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-hands text-pizza-mozzarella text-xl mr-4 mt-1"></i>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">Lavorazione Manuale</h3>
+                                    <p>Ogni pizza è stesa a mano rispettando la tradizione</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contatti e Prenotazioni -->
+        <section id="contact" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-display font-bold text-pizza-wood mb-4">Contattaci</h2>
+                    <p class="text-xl text-gray-700">Siamo aperti tutti i giorni</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <!-- Orari -->
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-lg">
+                        <div class="text-center">
+                            <i class="fas fa-clock text-pizza-red text-4xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-pizza-wood mb-4">Orari di Apertura</h3>
+                            <div class="space-y-3">
+                                <p><strong>Lun - Ven:</strong> 12:00 - 15:00 | 19:00 - 24:00</p>
+                                <p><strong>Sabato:</strong> 12:00 - 24:00</p>
+                                <p><strong>Domenica:</strong> 12:00 - 23:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indirizzo -->
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-lg">
+                        <div class="text-center">
+                            <i class="fas fa-map-marker-alt text-pizza-red text-4xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-pizza-wood mb-4">Dove Siamo</h3>
+                            <p class="text-lg mb-4">Via Napoli, 123<br>80100 Napoli NA</p>
+                            <button onclick="openMaps()" class="text-pizza-red font-semibold hover:underline">
+                                <i class="fas fa-directions mr-2"></i>Apri in Google Maps
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contatti -->
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-lg" id="reservation">
+                        <div class="text-center">
+                            <i class="fas fa-phone-alt text-pizza-red text-4xl mb-6"></i>
+                            <h3 class="text-2xl font-bold text-pizza-wood mb-4">Prenotazioni</h3>
+                            <p class="text-2xl font-bold text-pizza-red mb-4">081 123 4567</p>
+                            <p class="mb-6">Oppure prenota online</p>
+                            <button onclick="openReservationModal()" class="bg-pizza-red text-white font-semibold px-8 py-3 rounded-full hover:bg-pizza-tomato transition-colors duration-300">
+                                Prenota Online
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Contatti -->
+                <div class="max-w-2xl mx-auto bg-gray-50 p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold text-pizza-wood mb-6 text-center">Scrivici</h3>
+                    <form id="contactForm" onsubmit="submitContactForm(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="name">Nome</label>
+                                <input type="text" id="name" name="name" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red focus:ring-opacity-50 transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="email">Email</label>
+                                <input type="email" id="email" name="email" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red focus:ring-opacity-50 transition-all duration-300">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2" for="message">Messaggio</label>
+                            <textarea id="message" name="message" rows="4" required 
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-pizza-red focus:ring-2 focus:ring-pizza-red focus:ring-opacity-50 transition-all duration-300"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-pizza-red text-white font-semibold px-8 py-4 rounded-full hover:bg-pizza-tomato transition-colors duration-300">
+                            Invia Messaggio
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-pizza-wood text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Info -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-pizza-red rounded-full w-12 h-12 flex items-center justify-center mr-3">
+                            <i class="fas fa-pizza-slice text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-display font-bold">La Vera Pizzeria</h3>
+                    </div>
+                    <p class="mb-6">
+                        La tradizione napoletana in ogni morso. 
+                        Dal 1985 portiamo avanti l'arte della vera pizza.
+                    </p>
+                </div>
+
+                <!-- Link Utili -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Link Utili</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="navigateToSection('menu')" class="hover:text-pizza-gold transition-colors duration-300">Menu</button></li>
+                        <li><button onclick="navigateToSection('about')" class="hover:text-pizza-gold transition-colors duration-300">Chi Siamo</button></li>
+                        <li><button onclick="navigateToSection('contact')" class="hover:text-pizza-gold transition-colors duration-300">Contatti</button></li>
+                        <li><button onclick="openPrivacyPolicy()" class="hover:text-pizza-gold transition-colors duration-300">Privacy Policy</button></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Seguici</h4>
+                    <div class="flex space-x-4">
+                        <button onclick="openSocial('facebook')" class="bg-gray-700 hover:bg-blue-600 w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-300">
+                            <i class="fab fa-facebook-f text-white text-xl"></i>
+                        </button>
+                        <button onclick="openSocial('instagram')" class="bg-gray-700 hover:bg-pink-600 w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-300">
+                            <i class="fab fa-instagram text-white text-xl"></i>
+                        </button>
+                        <button onclick="openSocial('tripadvisor')" class="bg-gray-700 hover:bg-green-600 w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-300">
+                            <i class="fab fa-tripadvisor text-white text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="mt-8">
+                        <h5 class="font-bold mb-3">Newsletter</h5>
+                        <div class="flex">
+                            <input type="email" placeholder="La tua email" 
+                                class="flex-grow px-4 py-2 rounded-l-lg text-gray-800">
+                            <button onclick="subscribeNewsletter()" class="bg-pizza-red px-4 py-2 rounded-r-lg hover:bg-pizza-tomato transition-colors duration-300">
+                                Iscriviti
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 La Vera Pizzeria. Tutti i diritti riservati. | P.IVA: 01234567890</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Prenotazione (Nascosto) -->
+    <div id="reservationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-pizza-wood">Prenota un Tavolo</h3>
+                <button onclick="closeReservationModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <form onsubmit="submitReservation(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Data</label>
+                        <input type="date" required 
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-pizza-red">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Ora</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-pizza-red">
+                            <option value="19:00">19:00</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:00">20:00</option>
+                            <option value="20:30">20:30</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Numero Persone</label>
+                        <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-pizza-red">
+                            <option value="2">2 persone</option>
+                            <option value="4">4 persone</option>
+                            <option value="6">6 persone</option>
+                            <option value="8">8+ persone</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-pizza-red text-white font-semibold px-8 py-4 rounded-full mt-8 hover:bg-pizza-tomato">
+                    Conferma Prenotazione
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Definizione dati
+        const menuItems = [
+            {
+                "id": 1,
+                "name": "Margherita",
+                "description": "Pomodoro San Marzano, Fior di Latte, Basilico fresco, Olio EVO",
+                "price": 8.50,
+                "category": "classic",
+                "popular": true
+            },
+            {
+                "id": 2,
+                "name": "Marinara",
+                "description": "Pomodoro San Marzano, Origano, Aglio, Olio EVO",
+                "price": 7.00,
+                "category": "classic",
+                "popular": false
+            },
+            {
+                "id": 3,
+                "name": "Diavola",
+                "description": "Pomodoro, Mozzarella, Salamino piccante, Peperoncino fresco",
+                "price": 10.00,
+                "category": "classic",
+                "popular": true
+            },
+            {
+                "id": 4,
+                "name": "Capricciosa",
+                "description": "Pomodoro, Mozzarella, Prosciutto cotto, Funghi, Carciofi, Olive",
+                "price": 12.50,
+                "category": "special",
+                "popular": true
+            },
+            {
+                "id": 5,
+                "name": "Quattro Stagioni",
+                "description": "Pomodoro, Mozzarella, Prosciutto cotto, Funghi, Carciofi, Olive nere",
+                "price": 13.00,
+                "category": "special",
+                "popular": false
+            },
+            {
+                "id": 6,
+                "name": "Calzone",
+                "description": "Pomodoro, Mozzarella, Ricotta, Prosciutto cotto, Ripieno chiuso",
+                "price": 11.50,
+                "category": "special",
+                "popular": false
+            },
+            {
+                "id": 7,
+                "name": "Nutella & Fragole",
+                "description": "Base dolce con Nutella e fragole fresche di stagione",
+                "price": 9.50,
+                "category": "dessert",
+                "popular": true
+            },
+            {
+                "id": 8,
+                "name": "S'mores Pizza",
+                "description": "Cioccolato fondente, marshmallow e biscotti spezzati",
+                "price": 10.00,
+                "category": "dessert",
+                "popular": false
+            },
+            {
+                "id": 9,
+                "name": "Cannella e Zucchero",
+                "description": "Pizza dolce con burro, cannella e zucchero di canna",
+                "price": 7.50,
+                "category": "dessert",
+                "popular": false
+            }
+        ];
+
+        // Inizializzazione
+        document.addEventListener("DOMContentLoaded", function() {
+            loadMenuItems("all");
+            setupEventListeners();
+        });
+
+        // Funzioni di navigazione
+        function navigateToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        // Caricamento menu
+        function loadMenuItems(category) {
+            const menuGrid = document.getElementById("menu-grid");
+            menuGrid.innerHTML = "";
+
+            const filteredItems = category === "all" 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            filteredItems.forEach((item, index) => {
+                const pizzaCard = createPizzaCard(item, index + 3);
+                menuGrid.appendChild(pizzaCard);
+            });
+        }
+
+        // Creazione card pizza
+        function createPizzaCard(item, imgIndex) {
+            const card = document.createElement("div");
+            card.className = "bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300";
+            
+            card.innerHTML = `
+                <div class="relative">
+                    <img 
+                        src="https://picsum.photos/400/300?random=${imgIndex}" 
+                        alt="Pizza ${item.name}" 
+                        class="w-full h-48 object-cover"
+                        loading="lazy"
+                    />
+                    ${item.popular ? `
+                        <div class="absolute top-4 right-4 bg-pizza-red text-white px-3 py-1 rounded-full text-sm font-bold">
+                            <i class="fas fa-star mr-1"></i>POPOLARE
+                        </div>
+                    ` : ""}
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-xl font-bold text-pizza-wood">${item.name}</h3>
+                        <span class="text-2xl font-bold text-pizza-red">€${item.price.toFixed(2)}</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">${item.description}</p>
+                    <button onclick="addToCart(${item.id})" 
+                        class="w-full bg-pizza-red text-white font-semibold py-3 rounded-full hover:bg-pizza-tomato transition-colors duration-300">
+                        <i class="fas fa-shopping-cart mr-2"></i>Aggiungi al Carrello
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Filtro menu
+        function filterMenu(category) {
+            // Update active button
+            document.querySelectorAll(".menu-filter").forEach(btn => {
+                btn.classList.remove("active", "bg-pizza-red", "text-white");
+                btn.classList.add("bg-white", "text-pizza-wood");
+            });
+            
+            event.target.classList.add("active", "bg-pizza-red", "text-white");
+            event.target.classList.remove("bg-white", "text-pizza-wood");
+            
+            // Load items
+            loadMenuItems(category);
+        }
+
+        // Funzioni modale
+        function openReservationModal() {
+            document.getElementById("reservationModal").classList.remove("hidden");
+        }
+
+        function closeReservationModal() {
+            document.getElementById("reservationModal").classList.add("hidden");
+        }
+
+        // Funzioni di supporto
+        function openMaps() {
+            alert("Apertura Google Maps con indirizzo: Via Napoli, 123, 80100 Napoli");
+            // In un'app reale: window.open("https://maps.google.com/?q=Via+Napoli+123+Napoli");
+        }
+
+        function openSocial(platform) {
+            const urls = {
+                "facebook": "https://facebook.com",
+                "instagram": "https://instagram.com",
+                "tripadvisor": "https://tripadvisor.com"
+            };
+            alert(`Apertura ${platform}`);
+            // In un'app reale: window.open(urls[platform]);
+        }
+
+        function openPrivacyPolicy() {
+            alert("Apertura pagina Privacy Policy");
+        }
+
+        // Gestione form
+        function submitContactForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Simulazione invio
+            alert("Grazie per il tuo messaggio! Ti risponderemo al più presto.");
+            form.reset();
+        }
+
+        function submitReservation(event) {
+            event.preventDefault();
+            alert("Prenotazione effettuata con successo! Ti abbiamo inviato una conferma via email.");
+            closeReservationModal();
+        }
+
+        function subscribeNewsletter() {
+            const input = document.querySelector("input[placeholder='La tua email']");
+            if (input.value) {
+                alert(`Grazie per l'iscrizione alla newsletter!`);
+                input.value = "";
+            } else {
+                alert("Inserisci la tua email per iscriverti.");
+            }
+        }
+
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (item) {
+                alert(`"${item.name}" aggiunta al carrello!`);
+                // In un'app reale: aggiungere al carrello
+            }
+        }
+
+        function setupEventListeners() {
+            // Chiudi modal cliccando fuori
+            document.getElementById("reservationModal").addEventListener("click", function(e) {
+                if (e.target === this) {
+                    closeReservationModal();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
